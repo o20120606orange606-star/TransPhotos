@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1782558901781,
+    "sender_id": 1,
+    "receiver_id": 2,
+    "content": "测试消息123",
+    "is_read": true,
+    "created_at": "2026-06-27T11:15:01.498Z"
+  },
+  {
+    "id": 1782558958040,
+    "sender_id": 1,
+    "receiver_id": 2,
+    "content": "API????",
+    "is_read": true,
+    "created_at": "2026-06-27T11:15:57.385Z"
+  },
+  {
+    "id": 1782559636300,
+    "sender_id": 1,
+    "receiver_id": 2,
+    "content": "Hello World",
+    "is_read": true,
+    "created_at": "2026-06-27T11:27:15.849Z"
+  },
+  {
+    "id": 1782560281204,
+    "sender_id": 1,
+    "receiver_id": 2,
+    "content": "Hello",
+    "is_read": true,
+    "created_at": "2026-06-27T11:38:01.095Z"
+  },
+  {
+    "id": 1782560328904,
+    "sender_id": 1,
+    "receiver_id": 2,
+    "content": "How are you",
+    "is_read": true,
+    "created_at": "2026-06-27T11:38:48.650Z"
+  },
+  {
+    "id": 1782570878681,
+    "sender_id": 1,
+    "receiver_id": 1781093680709,
+    "content": "123",
+    "is_read": true,
+    "created_at": "2026-06-27T14:34:37.720Z"
+  }
+]

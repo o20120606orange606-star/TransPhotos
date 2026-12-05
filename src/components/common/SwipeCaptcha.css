@@ -1,0 +1,219 @@
+.swipe-captcha {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swipe-captcha.loading {
+  padding: 30px;
+  text-align: center;
+  color: #94a3b8;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.captcha-canvas-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.captcha-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.captcha-canvas.success {
+  box-shadow: 0 0 0 2px #22c55e;
+}
+
+.captcha-canvas.fail {
+  box-shadow: 0 0 0 2px #ef4444;
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.puzzle-piece {
+  position: absolute;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  transition: transform 0.05s linear;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+
+.puzzle-piece img {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.captcha-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  border-radius: 8px;
+  backdrop-filter: blur(2px);
+}
+
+.captcha-overlay.success {
+  background: rgba(34, 197, 94, 0.55);
+}
+
+.captcha-overlay.fail {
+  background: rgba(239, 68, 68, 0.55);
+  animation: fadeShake 0.4s;
+}
+
+@keyframes fadeShake {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.captcha-slider {
+  position: relative;
+  height: 42px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.captcha-slider.success {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.captcha-slider.fail {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.slider-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa);
+  transition: width 0.05s linear;
+  opacity: 0.15;
+}
+
+.slider-hint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.captcha-slider.success .slider-hint {
+  color: #15803d;
+}
+
+.captcha-slider.fail .slider-hint {
+  color: #b91c1c;
+}
+
+.slider-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s, background 0.2s;
+  z-index: 2;
+  user-select: none;
+  touch-action: none;
+}
+
+.slider-button:hover {
+  background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.slider-button.dragging {
+  cursor: grabbing;
+  background: #eff6ff;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3);
+}
+
+.captcha-slider.success .slider-button {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: white;
+  cursor: default;
+}
+
+.captcha-slider.fail .slider-button {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: white;
+  cursor: default;
+}
+
+.slider-arrow {
+  font-size: 20px;
+  font-weight: bold;
+  color: #64748b;
+  line-height: 1;
+}
+
+.captcha-refresh {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.captcha-refresh:hover {
+  background: #e2e8f0;
+  color: #475569;
+}

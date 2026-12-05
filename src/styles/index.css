@@ -1,0 +1,429 @@
+:root {
+  --primary-color: #f97316;
+  --primary-dark: #c2410c;
+  --secondary-color: #eab308;
+  --accent-color: #fbbf24;
+  --background-light: #f8fafc;
+  --background-dark: #0f172a;
+  --surface-light: #ffffff;
+  --surface-dark: #1e293b;
+  --text-light: #1e293b;
+  --text-dark: #e2e8f0;
+  --border-light: #e2e8f0;
+  --border-dark: #334155;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+  /* 各页面通用的语义色变量（公告/私信/规则等页面直接引用，缺失会导致暗色下文字看不清） */
+  --text-primary: #1a1a2e;
+  --text-secondary: #475569;
+  --text-tertiary: #9ca3af;
+  --text-color: #1e293b;
+  --card-bg: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-hover: #f3f4f6;
+  --bg-chat: #f0f2f5;
+  --border-color: #e5e7eb;
+  --header-bg: #ffffff;
+  --primary-bg: #eef2ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light {
+  background-color: var(--background-light);
+  color: var(--text-light);
+}
+
+body.dark {
+  background-color: var(--background-dark);
+  color: var(--text-dark);
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #94a3b8;
+  --text-color: #e2e8f0;
+  --card-bg: #1e293b;
+  --bg-secondary: #1e293b;
+  --bg-hover: #334155;
+  --bg-chat: #0f172a;
+  --border-color: #334155;
+  --header-bg: #1e293b;
+  --primary-bg: #312e81;
+}
+
+/* ===== 液态玻璃风格 =====
+   所有可调参数使用 --glass-* CSS 变量并带默认值 fallback，
+   管理后台「液态玻璃调参」面板通过 JS setProperty 运行时覆盖 */
+body.glass {
+  background-color: var(--glass-bg-color, #e6ebff);
+  color: var(--text-light);
+  background-image:
+    radial-gradient(900px 700px at 8% 10%, var(--glass-accent-1, rgba(99, 102, 241, 0.60)), transparent 65%),
+    radial-gradient(820px 620px at 94% 4%, var(--glass-accent-2, rgba(168, 85, 247, 0.52)), transparent 62%),
+    radial-gradient(900px 720px at 86% 94%, var(--glass-accent-3, rgba(236, 72, 153, 0.48)), transparent 65%),
+    radial-gradient(820px 660px at 4% 92%, var(--glass-accent-4, rgba(14, 165, 233, 0.52)), transparent 62%),
+    radial-gradient(720px 560px at 50% 46%, var(--glass-accent-5, rgba(251, 146, 60, 0.30)), transparent 68%),
+    radial-gradient(620px 520px at 70% 26%, var(--glass-accent-6, rgba(45, 212, 191, 0.32)), transparent 62%);
+  background-attachment: fixed;
+  /* 覆盖 Forum/Messages 等页面使用的颜色变量，让整个站点玻璃化 */
+  --card-bg: var(--glass-card-bg, rgba(255, 255, 255, 0.38));
+  --bg-secondary: var(--glass-secondary-bg, rgba(255, 255, 255, 0.24));
+  --bg-primary: transparent;
+  --page-bg: transparent;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-color: #1e293b;
+  --bg-hover: rgba(255, 255, 255, 0.35);
+  --bg-chat: rgba(255, 255, 255, 0.22);
+  --border-color: rgba(15, 23, 42, 0.12);
+  --header-bg: rgba(255, 255, 255, 0.5);
+  --primary-bg: rgba(99, 102, 241, 0.14);
+}
+
+body.glass a,
+body.glass .card,
+body.glass .glass-surface {
+  color: var(--text-light);
+}
+
+/* 玻璃通用工具：苹果液态玻璃卡片
+   双层背景技巧：padding-box = 上亮下透的光照表面；border-box = 顶边高亮的渐变描边 */
+body.glass .glass-surface {
+  border-radius: var(--glass-radius, 20px) !important;
+  border: 1.5px solid transparent !important;
+  background:
+    var(--glass-surface-fill, linear-gradient(165deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.17) 45%, rgba(255, 255, 255, 0.07) 100%)) padding-box,
+    var(--glass-border-fill, linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.30) 40%, rgba(255, 255, 255, 0.55) 100%)) border-box !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+  backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+  box-shadow:
+    0 10px 34px rgba(31, 38, 135, var(--glass-shadow, 0.10)),
+    0 2px 8px rgba(31, 38, 135, calc(var(--glass-shadow, 0.10) * 0.6)),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 玻璃风格下 Header 磨砂：低白度，让彩色渐变透出来，避免整条发白 */
+body.glass .header.light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+  backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+}
+body.glass .header.light.scrolled {
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+/* 玻璃风格下常见卡片磨砂化 */
+body.glass .recent-card,
+body.glass .photo-card,
+body.glass .card,
+body.glass .glass-card {
+  border: 1.5px solid transparent !important;
+  background:
+    var(--glass-surface-fill, linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0.06) 100%)) padding-box,
+    var(--glass-border-fill, linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.30) 40%, rgba(255, 255, 255, 0.55) 100%)) border-box !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+  backdrop-filter: blur(var(--glass-blur, 28px)) saturate(var(--glass-saturate, 1.9));
+  box-shadow:
+    0 10px 34px rgba(31, 38, 135, var(--glass-shadow, 0.10)),
+    0 2px 8px rgba(31, 38, 135, calc(var(--glass-shadow, 0.10) * 0.6)),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #2d3748 25%, #374151 50%, #2d3748 75%);
+  background-size: 200% 100%;
+}
+
+/* ===== 液态玻璃风格：页面白色背景框磨砂化 ===== */
+/* 后台管理 / 上传 / 照片详情 / 审核向导 的白色容器统一改为苹果液态玻璃主表面 */
+body.glass .glass-surface,
+body.glass .upload-page.light .wizard-card,
+body.glass .upload-page.light .form-section,
+body.glass .upload-page.light .wizard-steps,
+body.glass .upload-page.light .queue-card,
+body.glass .upload-page.light .my-queue-section,
+body.glass .photo-detail.light .info-card,
+body.glass .photo-detail.light .image-wrapper,
+body.glass .photo-detail.light .info-header,
+body.glass .photo-detail.light .info-meta,
+body.glass .photo-detail.light .comment-item,
+body.glass .photo-detail.light .comment-form,
+body.glass .rvw-card,
+body.glass .rvw-steps,
+body.glass .rvw-fm,
+body.glass .rvw-compress-toggle,
+body.glass .rvw-toolbar,
+body.glass .compression-settings,
+body.glass .modal-content,
+body.glass .watermark-section,
+body.glass .info-card,
+body.glass .ts-panel,
+body.glass .post-card,
+body.glass .create-post-card,
+body.glass .post-detail-card,
+body.glass .comments-section,
+body.glass .category-card.light,
+body.glass .gallery.light .gallery-toolbar,
+body.glass .gallery.light .custom-select-dropdown,
+body.glass .gallery.light .skeleton-card,
+body.glass .messages-container,
+body.glass .chat-header,
+body.glass .chat-input-area,
+body.glass .search-dropdown,
+body.glass .db-card,
+body.glass .db-cover-card,
+body.glass .db-subcat-card,
+body.glass .db-entry-card,
+body.glass .db-detail-header,
+body.glass .db-category-filter,
+body.glass .db-empty-state,
+body.glass .db-search-results,
+body.glass .rule-card,
+body.glass .rule-detail-card,
+body.glass .rule-modal,
+body.glass .rule-modal-header,
+body.glass .profile-info,
+body.glass .profile-stats,
+body.glass .settings-section,
+body.glass .profile-tabs,
+body.glass .airport-card,
+body.glass .filter-section,
+body.glass .auth-page.light .auth-card,
+body.glass .user-card.light,
+body.glass .ban-modal,
+body.glass .watermark-editor,
+body.glass .edit-panel,
+body.glass .batch-toolbar,
+body.glass .batch-modal,
+body.glass .sys-content,
+body.glass .sys-modal,
+body.glass .sys-tabs,
+body.glass .sys-code-editor,
+body.glass .sys-backup-list,
+body.glass .tips-bar,
+body.glass .rvw-fm-up,
+body.glass .featured-panel {
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.15) 45%, rgba(255, 255, 255, 0.06) 100%) padding-box,
+    linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.28) 40%, rgba(255, 255, 255, 0.55) 100%) border-box !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.9);
+  backdrop-filter: blur(28px) saturate(1.9);
+  box-shadow:
+    0 10px 34px rgba(31, 38, 135, 0.10),
+    0 2px 8px rgba(31, 38, 135, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 导航条：白度低于卡片的玻璃胶囊，避免 header + nav 两层高白叠加成一片白 */
+body.glass .header.light .nav {
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%) padding-box,
+    linear-gradient(165deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.40) 100%) border-box !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+}
+
+/* 上传拖拽区保留虚线边框（玻璃高光虚线） */
+body.glass .upload-page.light .upload-area {
+  border: 2px dashed rgba(255, 255, 255, 0.95) !important;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.06) 100%) padding-box;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+  box-shadow:
+    0 8px 28px rgba(31, 38, 135, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
+}
+
+/* 卡片内层的白色子面板：更透明，做出玻璃的层次感 */
+body.glass .upload-page.light .wizard-review,
+body.glass .upload-page.light .compression-slider,
+body.glass .upload-page.light .upload-progress-bar,
+body.glass .photo-detail.light .cat-btn-small,
+body.glass .photo-detail.light .info-description,
+body.glass .photo-detail.light .info-camera,
+body.glass .photo-detail.light .info-photographer,
+body.glass .photo-detail.light .info-comments,
+body.glass .photo-detail.light .camera-item,
+body.glass .rvw-cell,
+body.glass .rvw-fm-bar,
+body.glass .rvw-fm-status,
+body.glass .search-box,
+body.glass .gallery.light .custom-select-trigger,
+body.glass .gallery.light .filter-btn,
+body.glass .gallery.light .view-toggle,
+body.glass .region-chip,
+body.glass .photographer-item,
+body.glass .photo-thumb,
+body.glass .footer.light .footer-stats,
+body.glass .math-captcha,
+body.glass .captcha-input,
+body.glass .db-search-input,
+body.glass .sys-file-item,
+body.glass .sys-user-row,
+body.glass .sys-legend-item,
+body.glass .sys-upgrade-info,
+body.glass .sys-upgrade-status,
+body.glass .sys-storage-bar,
+body.glass .sys-security-section,
+body.glass .sys-drop-zone,
+body.glass .sys-upload-progress,
+body.glass .sys-stat-item,
+body.glass .sys-backup-item,
+body.glass .file-size-info,
+body.glass .compression-option,
+body.glass .featured-mode-option,
+body.glass .featured-all-card {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.09) 100%) padding-box,
+    linear-gradient(165deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.22) 55%, rgba(255, 255, 255, 0.45) 100%) border-box !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 按钮类：亮玻璃 */
+body.glass .upload-page.light .upload-tab.active,
+body.glass .rvw-btn-ghost,
+body.glass .rvw-wm-mode,
+body.glass .rvw-skip-btn,
+body.glass .btn-cancel,
+body.glass .photo-detail.light .action-btn,
+body.glass .sys-btn,
+body.glass .sys-select,
+body.glass .sys-action-btn,
+body.glass .sys-strictness-btn,
+body.glass .sys-backup-create,
+body.glass .sys-backup-restore,
+body.glass .sys-logout-btn,
+body.glass .sys-back-btn,
+body.glass .sys-tab.active,
+body.glass .position-preset,
+body.glass .batch-mode-btn,
+body.glass .btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.26) 100%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow: 0 2px 10px rgba(31, 38, 135, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 表单控件：半透明白玻璃 */
+body.glass input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='submit']):not([type='button']),
+body.glass select,
+body.glass textarea {
+  background: rgba(255, 255, 255, 0.40) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* 页面级白色容器：透明化，让彩色渐变背景透出 */
+body.glass .system-main,
+body.glass .databases-page.light,
+body.glass .rules-page,
+body.glass .rule-detail-page,
+body.glass .airport-detail-page.light,
+body.glass .airport-search-page,
+body.glass .profile-page.light,
+body.glass .admin-page,
+body.glass .admin-photos.light,
+body.glass .featured-manager,
+body.glass .review-container.light,
+body.glass .forum-page,
+body.glass .tickets-page {
+  background: transparent !important;
+}
+
+/* FeaturedManager 的 --surface/--surface-2 变量从未被定义，恒回退纯白，在此补上 */
+body.glass .featured-manager {
+  --surface: rgba(255, 255, 255, 0.20);
+  --surface-2: rgba(255, 255, 255, 0.12);
+}

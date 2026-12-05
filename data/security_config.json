@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "rateLimit": {
+    "enabled": true,
+    "strictness": "medium",
+    "apiMaxRequests": 100,
+    "apiWindowMs": 900000,
+    "authMaxRequests": 10,
+    "authWindowMs": 900000,
+    "uploadMaxRequests": 30,
+    "uploadWindowMs": 3600000,
+    "sendCodeMaxRequests": 5,
+    "sendCodeWindowMs": 3600000
+  },
+  "antiCrawler": {
+    "enabled": true,
+    "strictness": "medium",
+    "blockEmptyUA": true,
+    "blockSuspiciousPaths": true
+  },
+  "xssProtection": {
+    "enabled": true,
+    "strictness": "medium"
+  },
+  "securityHeaders": {
+    "enabled": true,
+    "csp": true,
+    "hsts": false,
+    "frameguard": true
+  }
+}

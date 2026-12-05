@@ -1,0 +1,20 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 70px;
+}
+
+.system-main {
+  flex: 1;
+  padding-top: 0;
+  background: #f9fafb;
+}
+
+body.dark .system-main {
+  background: #111827;
+}

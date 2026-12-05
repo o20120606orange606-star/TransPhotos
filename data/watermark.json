@@ -1,0 +1,13 @@
+{
+  "text": "TransPhotos",
+  "fontSize": 5,
+  "opacity": 0.75,
+  "rotation": -30,
+  "color": "#ffffff",
+  "x": 50,
+  "y": 50,
+  "shadow": true,
+  "shadowOpacity": 0.6,
+  "shadowSize": 3,
+  "position": "center"
+}

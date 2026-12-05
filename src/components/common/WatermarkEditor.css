@@ -1,0 +1,499 @@
+.watermark-editor {
+  display: flex;
+  gap: 24px;
+  min-height: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.watermark-editor.dark {
+  background: rgba(31, 41, 55, 0.95);
+  color: #f3f4f6;
+}
+
+/* 预览区域 */
+.watermark-preview {
+  flex: 1;
+  background: #1a1a1a;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  max-height: 600px;
+  overflow: auto;
+  border-radius: 8px;
+}
+
+.preview-image {
+  max-width: 100%;
+  max-height: 100%;
+  transition: opacity 0.3s;
+  opacity: 0;
+  display: block;
+  cursor: default;
+}
+
+.preview-image.loaded {
+  opacity: 1;
+}
+
+.watermark-loading {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* 水印覆盖层 */
+.watermark-overlay {
+  position: absolute;
+  font-weight: bold;
+  /* 阴影由 JS 根据 shadow/shadowOpacity/shadowSize 动态计算，通过 inline style 的 textShadow 控制 */
+  cursor: move;
+  user-select: none;
+  padding: 4px 8px;
+  white-space: nowrap;
+  transition: filter 0.2s;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.watermark-overlay:hover {
+  filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.8));
+  outline: 2px dashed rgba(102, 126, 234, 0.6);
+  outline-offset: 4px;
+}
+
+.watermark-overlay.dragging {
+  filter: drop-shadow(0 0 12px rgba(102, 126, 234, 1));
+  outline: 2px dashed #667eea;
+  outline-offset: 4px;
+}
+
+/* 缩放控制 */
+.zoom-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 8px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.zoom-controls button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.zoom-controls button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.zoom-value {
+  color: #fff;
+  font-size: 12px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* 控制面板 */
+.watermark-controls {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.controls-header h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1f2937;
+}
+
+.watermark-editor.dark .controls-header h3 {
+  color: #f3f4f6;
+}
+
+/* 控制组 */
+.control-group {
+  margin-bottom: 20px;
+}
+
+.control-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.watermark-editor.dark .control-group label {
+  color: #d1d5db;
+}
+
+.control-group .value {
+  margin-left: auto;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* 输入框 */
+.control-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s;
+  background: #fff;
+  color: #1f2937;
+}
+
+.watermark-editor.dark .control-input {
+  background: #111827;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+.control-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* 滑块 */
+.control-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, #e5e7eb, #667eea);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.control-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border: 2px solid #667eea;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.control-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* 颜色选择器 */
+.color-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.color-picker {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-text-input {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.preset-colors {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.preset-color-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preset-color-btn:hover {
+  transform: scale(1.1);
+}
+
+/* 位置预设 */
+.position-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.position-preset {
+  flex: 1;
+  min-width: 60px;
+  padding: 8px 12px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #374151;
+}
+
+.watermark-editor.dark .position-preset {
+  background: #374151;
+  border-color: #4b5563;
+  color: #d1d5db;
+}
+
+.position-preset:hover {
+  background: #e5e7eb;
+  border-color: #667eea;
+}
+
+.watermark-editor.dark .position-preset:hover {
+  background: #4b5563;
+}
+
+.position-preset.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border-color: #667eea;
+}
+
+.hint {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 8px 0 0;
+}
+
+/* 操作按钮 */
+.control-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.watermark-editor.dark .control-actions {
+  border-top-color: #374151;
+}
+
+.action-right {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.watermark-editor.dark .btn-secondary {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+.watermark-editor.dark .btn-secondary:hover {
+  background: #4b5563;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.watermark-editor.dark .btn-outline {
+  border-color: #4b5563;
+  color: #d1d5db;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* 阴影开关 & 子控件 */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  margin-left: auto;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #d1d5db;
+  transition: 0.2s;
+  border-radius: 22px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: #667eea;
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(18px);
+}
+
+.watermark-editor.dark .toggle-slider {
+  background-color: #4b5563;
+}
+
+.shadow-section {
+  background: rgba(102, 126, 234, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.shadow-section > label {
+  display: flex;
+  align-items: center;
+}
+
+.sub-control {
+  margin-top: 10px;
+}
+
+.sub-label {
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.watermark-editor.dark .sub-label {
+  color: #9ca3af;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .watermark-editor {
+    flex-direction: column;
+  }
+  .watermark-controls {
+    width: 100%;
+    max-height: none;
+  }
+}
+
+/* 移动端：扩大水印触控区域，允许图片区域纵向滚动 */
+@media (max-width: 768px) {
+  .watermark-overlay {
+    padding: 12px 16px;
+    touch-action: none;
+  }
+  .watermark-preview {
+    touch-action: pan-y;
+  }
+}

@@ -1,0 +1,315 @@
+.user-card {
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-card.light {
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.user-card.light:hover {
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.18);
+  border-color: #c7d2fe;
+}
+
+.user-card.dark {
+  background: #1f2937;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid #374151;
+}
+
+.user-card.dark:hover {
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.25);
+  border-color: #6366f1;
+}
+
+.user-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.user-card-inner {
+  padding: 20px;
+  position: relative;
+}
+
+.user-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.user-card-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.user-card-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.user-card-avatar-default {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.user-card.light .user-card-avatar-default {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.user-card.dark .user-card-avatar-default {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.user-card-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.user-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.user-card-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-card.light .user-card-name {
+  color: #1f2937;
+}
+
+.user-card.dark .user-card-name {
+  color: #f3f4f6;
+}
+
+.user-card-username {
+  font-size: 12px;
+  margin: 0 0 6px 0;
+  opacity: 0.6;
+}
+
+.user-card.light .user-card-username {
+  color: #6b7280;
+}
+
+.user-card.dark .user-card-username {
+  color: #9ca3af;
+}
+
+.user-card-bio {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.user-card.light .user-card-bio {
+  color: #4b5563;
+}
+
+.user-card.dark .user-card-bio {
+  color: #d1d5db;
+}
+
+/* 关注按钮区域 */
+.user-card-action {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.follow-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.follow-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(102, 126, 234, 0.45);
+}
+
+.follow-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.follow-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.follow-btn.followed {
+  background: rgba(102, 126, 234, 0.15);
+  color: #667eea;
+  box-shadow: none;
+}
+
+.user-card.dark .follow-btn.followed {
+  background: rgba(102, 126, 234, 0.25);
+  color: #a5b4fc;
+}
+
+.follow-btn.followed:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.follow-btn-text {
+  line-height: 1;
+}
+
+/* 统计区域 */
+.user-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid;
+}
+
+.user-card.light .user-card-stats {
+  border-top-color: #f3f4f6;
+}
+
+.user-card.dark .user-card-stats {
+  border-top-color: #374151;
+}
+
+.user-card-stat {
+  text-align: center;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.user-card.light .user-card-stat:hover {
+  background: #f8fafc;
+}
+
+.user-card.dark .user-card-stat:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.user-card-stat-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.user-card.light .user-card-stat-value {
+  color: #1f2937;
+}
+
+.user-card.dark .user-card-stat-value {
+  color: #f3f4f6;
+}
+
+.user-card-stat-value svg {
+  opacity: 0.7;
+}
+
+.user-card.light .user-card-stat-value svg {
+  color: #667eea;
+}
+
+.user-card.dark .user-card-stat-value svg {
+  color: #a5b4fc;
+}
+
+.user-card-stat-label {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.user-card.light .user-card-stat-label {
+  color: #6b7280;
+}
+
+.user-card.dark .user-card-stat-label {
+  color: #9ca3af;
+}
+
+/* 登录提示 */
+.login-hint {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fef3c7;
+  color: #92400e;
+  animation: hintFadeIn 0.2s ease;
+}
+
+@keyframes hintFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .user-card-inner {
+    padding: 16px;
+  }
+
+  .user-card-avatar {
+    width: 54px;
+    height: 54px;
+  }
+
+  .user-card-avatar-default {
+    width: 54px;
+    height: 54px;
+  }
+
+  .user-card-name {
+    font-size: 15px;
+  }
+
+  .follow-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}

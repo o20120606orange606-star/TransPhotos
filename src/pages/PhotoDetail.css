@@ -1,0 +1,1860 @@
+.photo-detail {
+  min-height: 100vh;
+  padding: 30px 0;
+  box-sizing: border-box;
+}
+
+.detail-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Image Section - 上方图片区 */
+.image-section {
+  width: 100%;
+}
+
+/* Info Section - 下方信息区 */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.image-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.photo-detail.light .image-wrapper {
+  background: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.photo-detail.dark .image-wrapper {
+  background: var(--surface-dark);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+}
+
+.image-wrapper img {
+  width: 100%;
+  display: block;
+}
+
+/* 缩略图占位 → 大图淡入 */
+.image-wrapper .detail-thumb {
+  width: 100%;
+  display: block;
+  filter: blur(16px);
+  transform: scale(1.04);
+  transition: opacity 0.35s ease;
+}
+
+.image-wrapper .detail-thumb.is-hidden {
+  opacity: 0;
+}
+
+.image-wrapper .detail-main-img.is-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.image-wrapper .detail-main-img.is-overlay.is-loaded {
+  opacity: 1;
+}
+
+.detail-video {
+  width: 100%;
+  display: block;
+  max-height: 70vh;
+  background: #000;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-wrapper:hover .image-overlay {
+  opacity: 1;
+}
+
+.nav-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.image-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.photo-detail.light .action-btn {
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.photo-detail.dark .action-btn {
+  background: var(--surface-dark);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.action-btn.liked {
+  color: #ef4444;
+}
+
+/* Info Section (旧定义已合并到上方 */
+
+.info-header {
+  padding: 24px;
+  border-radius: 16px;
+}
+
+.photo-detail.light .info-header {
+  background: white;
+  box-shadow: var(--shadow-md);
+}
+
+.photo-detail.dark .info-header {
+  background: var(--surface-dark);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+}
+
+.registration-badge {
+  margin-bottom: 12px;
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.registration-badge h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.airline {
+  opacity: 0.7;
+}
+
+.info-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.photo-detail.light .info-meta {
+  background: white;
+  box-shadow: var(--shadow-md);
+}
+
+.photo-detail.dark .info-meta {
+  background: var(--surface-dark);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+}
+
+.meta-item svg {
+  color: var(--primary-color);
+}
+
+.info-description,
+.info-camera,
+.info-photographer,
+.info-comments {
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.photo-detail.light .info-description,
+.photo-detail.light .info-camera,
+.photo-detail.light .info-photographer,
+.photo-detail.light .info-comments {
+  background: white;
+  box-shadow: var(--shadow-md);
+}
+
+.photo-detail.dark .info-description,
+.photo-detail.dark .info-camera,
+.photo-detail.dark .info-photographer,
+.photo-detail.dark .info-comments {
+  background: var(--surface-dark);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+}
+
+.info-description h3,
+.info-camera h3,
+.info-photographer h3,
+.info-comments h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.info-description p {
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.camera-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.camera-item label {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.camera-item span {
+  font-size: 0.875rem;
+}
+
+.photographer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.photo-detail.light .photographer-card {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.photo-detail.dark .photographer-card {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.photographer-card:hover {
+  transform: translateX(4px);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.photographer-info {
+  flex: 1;
+}
+
+.photographer-info .name {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.photographer-info .stats {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.follow-btn {
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.follow-btn.following {
+  background: rgba(0, 0, 0, 0.05);
+  color: #666;
+  box-shadow: none;
+}
+
+.photo-detail.dark .follow-btn.following {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ccc;
+}
+
+.follow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 1024px) {
+  .detail-main {
+    gap: 20px;
+  }
+
+  .info-section {
+    gap: 16px;
+  }
+}
+
+/* ===== 新增样式 ===== */
+
+/* 图片悬停提示 */
+.image-hover-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.image-wrapper:hover .image-hover-hint {
+  opacity: 1;
+}
+
+/* Toast 消息 */
+.photo-toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.photo-toast.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.photo-toast.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* 分类标签 */
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.photo-detail.light .category-tag {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+}
+
+.photo-detail.dark .category-tag {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+}
+
+/* 照片描述 */
+.photo-desc {
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+/* 基础信息 */
+.info-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.photo-detail.light .info-meta {
+  background: #f8fafc;
+}
+
+.photo-detail.dark .info-meta {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+}
+
+.meta-item svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* 拍摄参数区 */
+.info-camera {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.info-camera h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.camera-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.camera-item {
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.photo-detail.light .camera-item {
+  background: white;
+}
+
+.photo-detail.dark .camera-item {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.camera-item label {
+  display: block;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-bottom: 3px;
+}
+
+.camera-item span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* 摄影师卡片增强 */
+.info-photographer {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.photographer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  position: relative;
+}
+
+.ph-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ph-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  flex-shrink: 0;
+}
+
+.ph-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph-info {
+  flex: 1;
+}
+
+.ph-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.ph-stats {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.ph-titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  border-radius: 50px;
+  border: 1px solid transparent;
+}
+
+.follow-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+}
+
+.follow-btn.following {
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+  box-shadow: none;
+}
+
+.photo-detail.dark .follow-btn.following {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 评论区增强 */
+.comment-hint {
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.875rem;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.comment-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.comment-avatar-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-head {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.comment-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+  color: inherit;
+  height: fit-content;
+}
+
+.comment-delete:hover {
+  opacity: 1;
+  color: #ef4444;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.5;
+  font-size: 0.875rem;
+}
+
+/* 操作按钮增强 */
+.action-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: white !important;
+}
+
+.action-btn.danger {
+  color: #ef4444 !important;
+}
+
+.action-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* 编辑浮层 */
+.edit-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.edit-panel {
+  background: white;
+  border-radius: 16px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.photo-detail.dark .edit-panel {
+  background: var(--surface-dark);
+  color: white;
+}
+
+.edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.photo-detail.dark .edit-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.edit-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  opacity: 0.7;
+  transition: all 0.2s;
+  color: inherit;
+}
+
+.close-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.edit-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.form-row {
+  margin-bottom: 16px;
+}
+
+.form-row label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  font-size: 0.875rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.photo-detail.dark .form-row input,
+.photo-detail.dark .form-row textarea {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.form-row textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edit-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.photo-detail.dark .edit-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(0, 0, 0, 0.06);
+  color: inherit;
+}
+
+.photo-detail.dark .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.photo-detail.dark .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 编辑面板 - 分类选择 */
+.category-select-small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-btn-small {
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #374151;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+}
+
+.photo-detail.dark .cat-btn-small {
+  border-color: #374151;
+  background: #1f2937;
+  color: #d1d5db;
+}
+
+.cat-btn-small:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.cat-btn-small.active {
+  border-color: #6366f1;
+  background: #eef2ff;
+  color: #6366f1;
+}
+
+.photo-detail.dark .cat-btn-small.active {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.cat-btn-small.sub {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+/* 沉浸式查看器 */
+.immersive-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.immersive-viewer:active {
+  cursor: grabbing;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10000;
+  transition: all 0.2s;
+}
+
+.viewer-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+.viewer-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.8rem;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50px;
+  z-index: 10000;
+}
+
+.immersive-viewer img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* loading */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 16px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(102, 126, 234, 0.2);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 标签/链接 */
+.info-header h1 {
+  font-size: 1.5rem;
+  margin: 6px 0;
+}
+
+/* ============ 现代化卡片式信息区域 ============ */
+
+/* 统一卡片容器 */
+.info-card {
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  opacity: 0.8;
+}
+
+.photo-detail.light .info-card {
+  background: white;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.photo-detail.light .info-card:hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.photo-detail.dark .info-card {
+  background: rgba(30, 41, 59, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.photo-detail.dark .info-card:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* 卡片头部 */
+.info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid;
+}
+
+.photo-detail.light .info-card-header {
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+
+.photo-detail.dark .info-card-header {
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+.info-card-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.info-card-header svg {
+  color: var(--primary-color);
+}
+
+/* 标题卡片 */
+.info-title-card {
+  padding: 28px 32px;
+}
+
+.info-title-card h1 {
+  font-size: 1.7rem;
+  margin: 8px 0 12px 0;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.info-title-card .category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  margin-bottom: 10px;
+}
+
+.photo-detail.light .info-title-card .photo-desc {
+  color: #475569;
+  line-height: 1.65;
+  margin: 0 0 16px 0;
+  font-size: 0.9rem;
+}
+
+.photo-detail.dark .info-title-card .photo-desc {
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin: 0 0 16px 0;
+  font-size: 0.9rem;
+}
+
+/* 标题区域统计 */
+.title-stats {
+  display: flex;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed;
+}
+
+.photo-detail.light .title-stats {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.photo-detail.dark .title-stats {
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+.title-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.photo-detail.light .title-stat {
+  color: #64748b;
+}
+
+.photo-detail.dark .title-stat {
+  color: #94a3b8;
+}
+
+.title-stat svg {
+  font-size: 0.9rem;
+}
+
+.title-stat:nth-child(1) svg {
+  color: #ef4444;
+}
+
+.title-stat:nth-child(2) svg {
+  color: var(--primary-color);
+}
+
+.title-stat:nth-child(3) svg {
+  color: #10b981;
+}
+
+/* 信息网格 */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* 信息字段 */
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.04));
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  transition: all 0.2s ease;
+}
+
+.info-field:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.07));
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.photo-detail.dark .info-field {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+.info-field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+}
+
+.info-field-label svg {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.info-field-value {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: inherit;
+  line-height: 1.4;
+}
+
+.info-field-value.highlight {
+  color: var(--primary-color);
+}
+
+/* 摄影师卡片 */
+.photographer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px;
+}
+
+.ph-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ph-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+}
+
+.ph-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph-avatar svg {
+  width: 30px;
+  height: 30px;
+}
+
+.ph-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ph-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ph-stats {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.ph-titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.follow-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.follow-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.45);
+}
+
+.follow-btn.following {
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  box-shadow: none;
+}
+
+.photo-detail.dark .follow-btn.following {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.follow-btn.following:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* 评论区 */
+.comments-body {
+  padding-top: 4px;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.photo-detail.light .comment-form {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.photo-detail.light .comment-form:focus-within {
+  background: white;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.photo-detail.dark .comment-form {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.photo-detail.dark .comment-form:focus-within {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.comment-avatar-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.comment-avatar-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 6px;
+  font-size: 0.9rem;
+  color: inherit;
+  font-family: inherit;
+}
+
+.comment-form input::placeholder {
+  opacity: 0.6;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 0 0 40px;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.comment-hint {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  align-items: flex-start;
+  transition: background 0.2s ease;
+}
+
+.photo-detail.light .comment-item {
+  background: #f8fafc;
+}
+
+.photo-detail.dark .comment-item {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+.comment-item:hover {
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.comment-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.comment-user {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.comment-time {
+  font-size: 0.72rem;
+  opacity: 0.55;
+}
+
+.comment-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.comment-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  opacity: 0.4;
+  transition: all 0.2s ease;
+  color: inherit;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.comment-delete:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 30px 20px;
+  opacity: 0.55;
+  font-size: 0.9rem;
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .info-card {
+    padding: 18px 20px;
+    border-radius: 14px;
+  }
+
+  .info-title-card {
+    padding: 24px 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-title-card h1 {
+    font-size: 1.4rem;
+  }
+
+  .title-stats {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .photographer-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ph-link {
+    width: 100%;
+  }
+
+  .follow-btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
+/* ===== 评论区（新版） ===== */
+.comments-body {
+  padding-top: 4px;
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-detail.light .comment-form {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.photo-detail.light .comment-form:focus-within {
+  background: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+.photo-detail.dark .comment-form {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.photo-detail.dark .comment-form:focus-within {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.18);
+}
+
+.comment-avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.comment-avatar-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 6px 2px;
+  font-size: 0.9rem;
+  color: inherit;
+  font-family: inherit;
+}
+
+.comment-form input::placeholder {
+  opacity: 0.55;
+}
+
+.comment-counter {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  opacity: 0.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.submit-btn {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+.comment-hint {
+  text-align: center;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-detail.light .comment-item {
+  background: #f8fafc;
+  border-color: #eef2f7;
+}
+
+.photo-detail.dark .comment-item {
+  background: rgba(15, 23, 42, 0.35);
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.photo-detail.light .comment-item:hover {
+  background: #fff;
+  border-color: rgba(102, 126, 234, 0.28);
+}
+
+.photo-detail.dark .comment-item:hover {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.comment-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.12);
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.comment-user {
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.comment-time {
+  font-size: 0.72rem;
+  opacity: 0.5;
+}
+
+.comment-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.comment-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  opacity: 0;
+  color: inherit;
+  flex-shrink: 0;
+  display: flex;
+  transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.comment-item:hover .comment-delete {
+  opacity: 0.5;
+}
+
+.comment-delete:hover {
+  opacity: 1;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.no-comments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 20px;
+  opacity: 1;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.no-comments svg {
+  opacity: 0.45;
+}
+
+.no-comments p {
+  margin: 0;
+}
+
+@media (hover: none) {
+  .comment-delete {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .comment-form {
+    padding: 8px 8px 8px 12px;
+    gap: 8px;
+  }
+
+  .comment-counter {
+    display: none;
+  }
+
+  .comment-item {
+    padding: 12px 13px;
+    gap: 10px;
+  }
+}

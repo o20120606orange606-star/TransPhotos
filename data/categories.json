@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "name": "汽车",
+    "icon": "car",
+    "color": "#f97316",
+    "sort_order": 1,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "brand",
+        "label": "品牌",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：大众、丰田"
+      },
+      {
+        "key": "model",
+        "label": "型号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：ID.3、卡罗拉"
+      },
+      {
+        "key": "plate",
+        "label": "车牌号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：沪A·12345"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "火车/地铁",
+    "icon": "train",
+    "color": "#eab308",
+    "sort_order": 2,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "train_number",
+        "label": "车次/车号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：G1234、CR400AF-2001"
+      },
+      {
+        "key": "line",
+        "label": "线路",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：京沪高铁、上海地铁1号线"
+      },
+      {
+        "key": "model",
+        "label": "车型",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：复兴号CR400AF、和谐号"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "飞机",
+    "icon": "plane",
+    "color": "#3b82f6",
+    "sort_order": 3,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "flight_number",
+        "label": "航班号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：MU5101、CA1234"
+      },
+      {
+        "key": "airline",
+        "label": "航空公司",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：中国东方航空"
+      },
+      {
+        "key": "aircraft_model",
+        "label": "机型",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：波音787-9、空客A350"
+      },
+      {
+        "key": "registration",
+        "label": "注册号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：B-1234"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "船舶",
+    "icon": "ship",
+    "color": "#0ea5e9",
+    "sort_order": 4,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "ship_name",
+        "label": "船名",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：雪龙2号"
+      },
+      {
+        "key": "ship_type",
+        "label": "船舶类型",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：集装箱船、邮轮"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "摩托车",
+    "icon": "bike",
+    "color": "#ef4444",
+    "sort_order": 5,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "brand",
+        "label": "品牌",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：本田、雅马哈"
+      },
+      {
+        "key": "model",
+        "label": "型号",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：CB400、R1"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "特种车辆",
+    "icon": "truck",
+    "color": "#8b5cf6",
+    "sort_order": 6,
+    "parent_id": null,
+    "fields": [
+      {
+        "key": "vehicle_type",
+        "label": "车辆类型",
+        "type": "text",
+        "required": false,
+        "placeholder": "如：消防车、工程车"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "夜景",
+    "icon": "moon",
+    "color": "#6366f1",
+    "sort_order": 7,
+    "parent_id": null,
+    "fields": []
+  },
+  {
+    "id": 8,
+    "name": "风光",
+    "icon": "sun",
+    "color": "#f59e0b",
+    "sort_order": 8,
+    "parent_id": null,
+    "fields": []
+  },
+  {
+    "id": 9,
+    "name": "其他",
+    "icon": "tag",
+    "color": "#64748b",
+    "sort_order": 9,
+    "parent_id": null,
+    "fields": []
+  }
+]

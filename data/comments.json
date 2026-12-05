@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1783174499132,
+    "photo_id": 1783170134319.2412,
+    "user_id": 1,
+    "username": "superadmin",
+    "text": "Trump's iconic dance!",
+    "created_at": "2026-07-04T14:14:59.132Z"
+  },
+  {
+    "id": 1786025935381,
+    "photo_id": 1786025891771.912,
+    "user_id": 1,
+    "username": "superadmin",
+    "text": "这是一条测试评论",
+    "created_at": "2026-08-06T14:18:55.381Z"
+  }
+]

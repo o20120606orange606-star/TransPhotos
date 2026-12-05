@@ -1,0 +1,37 @@
+{
+  "siteOpen": true,
+  "closedMessage": "欢迎来到Transphotos，网站尚未开启，请耐心等待！",
+  "upload": {
+    "autoWatermark": false,
+    "maxImageSizeMB": 20,
+    "maxVideoSizeMB": 500,
+    "maxFilesPerUpload": 10
+  },
+  "upgrade": {
+    "lastUpgradeAt": null,
+    "lastUpgradeVersion": null
+  },
+  "glassConfig": {
+    "bgColor": "#e6ebff",
+    "accent1": "#6366f1",
+    "accent1Opacity": 0.6,
+    "accent2": "#a855f7",
+    "accent2Opacity": 0.52,
+    "accent3": "#ec4899",
+    "accent3Opacity": 0.48,
+    "accent4": "#0ea5e9",
+    "accent4Opacity": 0.52,
+    "accent5": "#fb923c",
+    "accent5Opacity": 0.3,
+    "accent6": "#2dd4bf",
+    "accent6Opacity": 0.32,
+    "cardOpacity": 0.38,
+    "secondaryOpacity": 0.24,
+    "surfaceOpacity": 0.36,
+    "borderOpacity": 0.3,
+    "blur": 32,
+    "saturate": 1.9,
+    "radius": 24,
+    "shadow": 0.1
+  }
+}

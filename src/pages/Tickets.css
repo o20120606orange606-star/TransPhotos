@@ -1,0 +1,55 @@
+.tickets-page textarea:focus,
+.tickets-page input:focus {
+  outline: none;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.tickets-page button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.tickets-page button:active {
+  transform: translateY(0);
+}
+
+.tickets-page label:hover {
+  opacity: 0.9;
+}
+
+.tickets-page img:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+.tickets-page select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.tickets-page a:hover {
+  opacity: 0.8;
+}
+
+.ticket-html-content {
+  line-height: 1.8;
+}
+.ticket-html-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 8px 0;
+  display: block;
+  cursor: zoom-in;
+}
+.ticket-html-content p { margin: 8px 0; }
+.ticket-html-content h1,.ticket-html-content h2,.ticket-html-content h3 { margin: 16px 0 8px; }
+.ticket-html-content blockquote {
+  border-left: 4px solid #6366f1;
+  padding: 8px 16px;
+  margin: 12px 0;
+  background: rgba(99,102,241,0.08);
+  border-radius: 0 8px 8px 0;
+}
+.ticket-html-content ul,.ticket-html-content ol { padding-left: 24px; margin: 8px 0; }
+.ticket-html-content a { color: #6366f1; text-decoration: underline; }

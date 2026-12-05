@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "name": "超级管理员",
+    "icon": "✈️",
+    "description": "平台最高权限管理者",
+    "bg_color": "#fef3c7",
+    "text_color": "#92400e",
+    "border_color": "#f59e0b",
+    "sort_order": 1,
+    "created_at": "2026-06-10T09:06:36.500Z"
+  },
+  {
+    "id": 2,
+    "name": "内容审核员",
+    "icon": "🛡️",
+    "description": "负责内容审核与维护",
+    "bg_color": "#dbeafe",
+    "text_color": "#1e40af",
+    "border_color": "#3b82f6",
+    "sort_order": 2,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 3,
+    "name": "航空摄影爱好者",
+    "icon": "✈️",
+    "description": "热爱航空摄影的活跃用户",
+    "bg_color": "#ede9fe",
+    "text_color": "#7c3aed",
+    "border_color": "#8b5cf6",
+    "sort_order": 3,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 4,
+    "name": "初级摄影师",
+    "icon": "📷",
+    "description": "上传作品满 5 张",
+    "bg_color": "#ecfdf5",
+    "text_color": "#047857",
+    "border_color": "#10b981",
+    "sort_order": 4,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 5,
+    "name": "进阶摄影师",
+    "icon": "🎯",
+    "description": "上传作品满 20 张",
+    "bg_color": "#fff7ed",
+    "text_color": "#c2410c",
+    "border_color": "#f97316",
+    "sort_order": 5,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 6,
+    "name": "资深摄影师",
+    "icon": "🌟",
+    "description": "上传作品满 50 张",
+    "bg_color": "#fdf2f8",
+    "text_color": "#be185d",
+    "border_color": "#ec4899",
+    "sort_order": 6,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 7,
+    "name": "民航观察员",
+    "icon": "👁️",
+    "description": "对民航业有深刻洞察",
+    "bg_color": "#e0f2fe",
+    "text_color": "#0369a1",
+    "border_color": "#0ea5e9",
+    "sort_order": 7,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 8,
+    "name": "拍机大神",
+    "icon": "🔥",
+    "description": "社区公认的拍机达人",
+    "bg_color": "#fee2e2",
+    "text_color": "#b91c1c",
+    "border_color": "#ef4444",
+    "sort_order": 8,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 9,
+    "name": "机场猎人",
+    "icon": "🗺️",
+    "description": "走访超过 20 个机场",
+    "bg_color": "#ecfeff",
+    "text_color": "#155e75",
+    "border_color": "#06b6d4",
+    "sort_order": 9,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  },
+  {
+    "id": 10,
+    "name": "星耀创作者",
+    "icon": "⭐",
+    "description": "获得超过 100 个点赞",
+    "bg_color": "#fef9c3",
+    "text_color": "#a16207",
+    "border_color": "#eab308",
+    "sort_order": 10,
+    "created_at": "2026-06-10T09:06:36.501Z"
+  }
+]
